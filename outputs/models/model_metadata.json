@@ -1,0 +1,645 @@
+{
+  "best_model_key": "Tuned_SVM",
+  "best_model_name": "Tuned SVM",
+  "best_params": {
+    "clf__estimator__C": 0.5,
+    "clf__estimator__kernel": "rbf",
+    "preprocessor__num__imputer": "SimpleImputer",
+    "selector__k": "all"
+  },
+  "selector_k": "all",
+  "imputer_used": "SimpleImputer",
+  "selected_features": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "selected_transformed_features": [
+    "num__age",
+    "num__bp",
+    "num__sg",
+    "num__al",
+    "num__su",
+    "num__bgr",
+    "num__bu",
+    "num__sc",
+    "num__sod",
+    "num__pot",
+    "num__hemo",
+    "num__pcv",
+    "num__wc",
+    "num__rc",
+    "cat__rbc_abnormal",
+    "cat__rbc_normal",
+    "cat__pc_abnormal",
+    "cat__pc_normal",
+    "cat__pcc_notpresent",
+    "cat__pcc_present",
+    "cat__ba_notpresent",
+    "cat__ba_present",
+    "cat__htn_no",
+    "cat__htn_yes",
+    "cat__dm_no",
+    "cat__dm_yes",
+    "cat__cad_no",
+    "cat__cad_yes",
+    "cat__appet_good",
+    "cat__appet_poor",
+    "cat__pe_no",
+    "cat__pe_yes",
+    "cat__ane_no",
+    "cat__ane_yes"
+  ],
+  "all_features": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "numeric_cols": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wc",
+    "rc"
+  ],
+  "categorical_cols": [
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane"
+  ],
+  "web_form_fields": [
+    "hemo",
+    "sc",
+    "sg",
+    "al",
+    "pcv",
+    "bgr",
+    "bu",
+    "htn",
+    "dm",
+    "rbc",
+    "pe",
+    "ane"
+  ],
+  "train_medians": {
+    "age": 54.0,
+    "bp": 80.0,
+    "sg": 1.02,
+    "al": 0.0,
+    "su": 0.0,
+    "bgr": 120.5,
+    "bu": 42.0,
+    "sc": 1.2,
+    "sod": 138.0,
+    "pot": 4.3,
+    "hemo": 12.6,
+    "pcv": 40.0,
+    "wc": 8100.0,
+    "rc": 4.8
+  },
+  "train_modes": {
+    "rbc": "normal",
+    "pc": "normal",
+    "pcc": "notpresent",
+    "ba": "notpresent",
+    "htn": "no",
+    "dm": "no",
+    "cad": "no",
+    "appet": "good",
+    "pe": "no",
+    "ane": "no"
+  },
+  "feature_metadata": {
+    "age": {
+      "name_en": "Age",
+      "name_fa": "سن",
+      "unit": "سال",
+      "kind": "numeric",
+      "normal_range_fa": "بزرگسالان: ۱۸ تا ۹۰ سال",
+      "min": 2,
+      "max": 100,
+      "step": 1
+    },
+    "bp": {
+      "name_en": "Blood Pressure",
+      "name_fa": "فشار خون دیاستولیک",
+      "unit": "mm/Hg",
+      "kind": "numeric",
+      "normal_range_fa": "۶۰ تا ۸۰ میلی‌متر جیوه",
+      "min": 40,
+      "max": 180,
+      "step": 1
+    },
+    "sg": {
+      "name_en": "Specific Gravity",
+      "name_fa": "وزن مخصوص ادرار",
+      "unit": "",
+      "kind": "ordinal",
+      "options": [
+        1.005,
+        1.01,
+        1.015,
+        1.02,
+        1.025
+      ],
+      "normal_range_fa": "۱.۰۱۵ تا ۱.۰۲۵",
+      "min": 1.005,
+      "max": 1.025,
+      "step": 0.005
+    },
+    "al": {
+      "name_en": "Albumin",
+      "name_fa": "آلبومین ادرار",
+      "unit": "مقیاس ۰ تا ۵",
+      "kind": "ordinal",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "normal_range_fa": "۰ (منفی / طبیعی)",
+      "min": 0,
+      "max": 5,
+      "step": 1
+    },
+    "su": {
+      "name_en": "Sugar",
+      "name_fa": "قند ادرار",
+      "unit": "مقیاس ۰ تا ۵",
+      "kind": "ordinal",
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "normal_range_fa": "۰ (منفی / طبیعی)",
+      "min": 0,
+      "max": 5,
+      "step": 1
+    },
+    "rbc": {
+      "name_en": "Red Blood Cells",
+      "name_fa": "گلبول قرمز ادرار",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "normal",
+        "abnormal"
+      ],
+      "options_fa": {
+        "normal": "طبیعی (normal)",
+        "abnormal": "غیرطبیعی (abnormal)"
+      },
+      "normal_range_fa": "طبیعی (normal)"
+    },
+    "pc": {
+      "name_en": "Pus Cell",
+      "name_fa": "سلول چرکی ادرار",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "normal",
+        "abnormal"
+      ],
+      "options_fa": {
+        "normal": "طبیعی (normal)",
+        "abnormal": "غیرطبیعی (abnormal)"
+      },
+      "normal_range_fa": "طبیعی (normal)"
+    },
+    "pcc": {
+      "name_en": "Pus Cell Clumps",
+      "name_fa": "توده سلول‌های چرکی",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "notpresent",
+        "present"
+      ],
+      "options_fa": {
+        "notpresent": "ندارد (notpresent)",
+        "present": "دارد (present)"
+      },
+      "normal_range_fa": "ندارد (notpresent)"
+    },
+    "ba": {
+      "name_en": "Bacteria",
+      "name_fa": "باکتری ادرار",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "notpresent",
+        "present"
+      ],
+      "options_fa": {
+        "notpresent": "ندارد (notpresent)",
+        "present": "دارد (present)"
+      },
+      "normal_range_fa": "ندارد (notpresent)"
+    },
+    "bgr": {
+      "name_en": "Blood Glucose Random",
+      "name_fa": "قند خون تصادفی",
+      "unit": "mg/dL",
+      "kind": "numeric",
+      "normal_range_fa": "۷۰ تا ۱۴۰ mg/dL",
+      "min": 20,
+      "max": 500,
+      "step": 1
+    },
+    "bu": {
+      "name_en": "Blood Urea",
+      "name_fa": "اوره خون",
+      "unit": "mg/dL",
+      "kind": "numeric",
+      "normal_range_fa": "۱۵ تا ۴۵ mg/dL",
+      "min": 1,
+      "max": 400,
+      "step": 1
+    },
+    "sc": {
+      "name_en": "Serum Creatinine",
+      "name_fa": "کراتینین سرم",
+      "unit": "mg/dL",
+      "kind": "numeric",
+      "normal_range_fa": "۰.۶ تا ۱.۳ mg/dL",
+      "min": 0.1,
+      "max": 25.0,
+      "step": 0.1
+    },
+    "sod": {
+      "name_en": "Sodium",
+      "name_fa": "سدیم سرم",
+      "unit": "mEq/L",
+      "kind": "numeric",
+      "normal_range_fa": "۱۳۵ تا ۱۴۵ mEq/L",
+      "min": 100,
+      "max": 165,
+      "step": 1
+    },
+    "pot": {
+      "name_en": "Potassium",
+      "name_fa": "پتاسیم سرم",
+      "unit": "mEq/L",
+      "kind": "numeric",
+      "normal_range_fa": "۳.۵ تا ۵.۰ mEq/L",
+      "min": 2.0,
+      "max": 12.0,
+      "step": 0.1
+    },
+    "hemo": {
+      "name_en": "Hemoglobin",
+      "name_fa": "هموگلوبین",
+      "unit": "g/dL",
+      "kind": "numeric",
+      "normal_range_fa": "۱۲.۵ تا ۱۷.۵ g/dL",
+      "min": 3.0,
+      "max": 20.0,
+      "step": 0.1
+    },
+    "pcv": {
+      "name_en": "Packed Cell Volume",
+      "name_fa": "هماتوکریت (PCV)",
+      "unit": "%",
+      "kind": "numeric",
+      "normal_range_fa": "۳۸ تا ۵۲ درصد",
+      "min": 9,
+      "max": 60,
+      "step": 1
+    },
+    "wc": {
+      "name_en": "White Blood Cell Count",
+      "name_fa": "شمارش گلبول سفید",
+      "unit": "cells/cmm",
+      "kind": "numeric",
+      "normal_range_fa": "۴۵۰۰ تا ۱۱۰۰۰ cells/cmm",
+      "min": 2000,
+      "max": 27000,
+      "step": 100
+    },
+    "rc": {
+      "name_en": "Red Blood Cell Count",
+      "name_fa": "شمارش گلبول قرمز",
+      "unit": "millions/cmm",
+      "kind": "numeric",
+      "normal_range_fa": "۴.۲ تا ۵.۹ میلیون/cmm",
+      "min": 2.0,
+      "max": 8.0,
+      "step": 0.1
+    },
+    "htn": {
+      "name_en": "Hypertension",
+      "name_fa": "پرفشاری خون",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "options_fa": {
+        "no": "خیر (no)",
+        "yes": "بله (yes)"
+      },
+      "normal_range_fa": "خیر (no)"
+    },
+    "dm": {
+      "name_en": "Diabetes Mellitus",
+      "name_fa": "دیابت شیرین",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "options_fa": {
+        "no": "خیر (no)",
+        "yes": "بله (yes)"
+      },
+      "normal_range_fa": "خیر (no)"
+    },
+    "cad": {
+      "name_en": "Coronary Artery Disease",
+      "name_fa": "بیماری عروق کرونر",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "options_fa": {
+        "no": "خیر (no)",
+        "yes": "بله (yes)"
+      },
+      "normal_range_fa": "خیر (no)"
+    },
+    "appet": {
+      "name_en": "Appetite",
+      "name_fa": "وضعیت اشتها",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "good",
+        "poor"
+      ],
+      "options_fa": {
+        "good": "خوب (good)",
+        "poor": "ضعیف (poor)"
+      },
+      "normal_range_fa": "خوب (good)"
+    },
+    "pe": {
+      "name_en": "Pedal Edema",
+      "name_fa": "ادم (ورم) پا",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "options_fa": {
+        "no": "خیر (no)",
+        "yes": "بله (yes)"
+      },
+      "normal_range_fa": "خیر (no)"
+    },
+    "ane": {
+      "name_en": "Anemia",
+      "name_fa": "کم‌خونی",
+      "unit": "",
+      "kind": "categorical",
+      "options": [
+        "no",
+        "yes"
+      ],
+      "options_fa": {
+        "no": "خیر (no)",
+        "yes": "بله (yes)"
+      },
+      "normal_range_fa": "خیر (no)"
+    }
+  },
+  "presets": [
+    {
+      "id": "high_risk",
+      "label_fa": "بیمار پرخطر CKD",
+      "description_fa": "پروفایل آزمایشگاهی تیپیک بیماری مزمن کلیه (کم‌خونی، کراتینین بالا، پروتئینوری و پرفشاری خون).",
+      "values": {
+        "hemo": 9.2,
+        "sc": 5.4,
+        "sg": 1.01,
+        "al": 3,
+        "pcv": 28,
+        "bgr": 215,
+        "bu": 108,
+        "htn": "yes",
+        "dm": "yes",
+        "rbc": "abnormal",
+        "pe": "yes",
+        "ane": "yes"
+      },
+      "expected_probability": 1.0,
+      "expected_prediction": 1
+    },
+    {
+      "id": "healthy",
+      "label_fa": "فرد سالم",
+      "description_fa": "شاخص‌های آزمایشگاهی در محدوده کاملاً طبیعی بدون سابقه فشار خون یا دیابت.",
+      "values": {
+        "hemo": 15.6,
+        "sc": 0.9,
+        "sg": 1.02,
+        "al": 0,
+        "pcv": 46,
+        "bgr": 102,
+        "bu": 28,
+        "htn": "no",
+        "dm": "no",
+        "rbc": "normal",
+        "pe": "no",
+        "ane": "no"
+      },
+      "expected_probability": 0.0071,
+      "expected_prediction": 0
+    },
+    {
+      "id": "borderline",
+      "label_fa": "مورد مرزی / نیازمند بررسی",
+      "description_fa": "بیمار دارای دیابت و شاخص‌های لب‌مرزی (اوره و قند خون نزدیک سقف طبیعی) با عملکرد کلیوی ظاهراً حفظ‌شده.",
+      "values": {
+        "hemo": 14.8,
+        "sc": 1.2,
+        "sg": 1.02,
+        "al": 0,
+        "pcv": 43,
+        "bgr": 135,
+        "bu": 44,
+        "htn": "no",
+        "dm": "yes",
+        "rbc": "normal",
+        "pe": "no",
+        "ane": "no"
+      },
+      "expected_probability": 0.5901,
+      "expected_prediction": 1
+    }
+  ],
+  "cv_metrics": {
+    "accuracy_folds": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "accuracy_pct_folds": [
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ],
+    "accuracy_mean": 1.0,
+    "accuracy_std": 0.0,
+    "accuracy_pct_mean": 100.0,
+    "accuracy_pct_std": 0.0,
+    "precision_mean": 1.0,
+    "precision_std": 0.0,
+    "recall_mean": 1.0,
+    "recall_std": 0.0,
+    "specificity_mean": 1.0,
+    "specificity_std": 0.0,
+    "f1_mean": 1.0,
+    "f1_std": 0.0,
+    "roc_auc_mean": 1.0,
+    "roc_auc_std": 0.0
+  },
+  "holdout_metrics": {
+    "accuracy": 1.0,
+    "accuracy_pct": 100.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "sensitivity": 1.0,
+    "specificity": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": {
+      "tp": 50,
+      "tn": 30,
+      "fp": 0,
+      "fn": 0,
+      "matrix": [
+        [
+          30,
+          0
+        ],
+        [
+          0,
+          50
+        ]
+      ]
+    },
+    "roc_curve": {
+      "fpr": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "tpr": [
+        0.0,
+        0.02,
+        0.8,
+        0.84,
+        1.0,
+        1.0
+      ],
+      "thresholds": [
+        null,
+        1.0,
+        0.99764,
+        0.99668,
+        0.59908,
+        0.00017
+      ],
+      "auc": 1.0
+    }
+  },
+  "pos_label": 1,
+  "random_state": 42
+}

@@ -1,0 +1,27 @@
+# Python & environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Temporary caches & OS files
+.cache/
+tmp/
+temp/
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Local tooling / editor folders
+.agent/
+.vscode/
+.idea/
+
+# Raw downloaded dataset mirrors (regenerated automatically by src/data_loader.py)
+data/raw/*.csv
+data/raw/*.arff

@@ -1,0 +1,60 @@
+{
+  "raw_shape": [
+    400,
+    25
+  ],
+  "raw_columns": [
+    "age",
+    "bp",
+    "sg",
+    "al",
+    "su",
+    "rbc",
+    "pc",
+    "pcc",
+    "ba",
+    "bgr",
+    "bu",
+    "sc",
+    "sod",
+    "pot",
+    "hemo",
+    "pcv",
+    "wbcc",
+    "rbcc",
+    "htn",
+    "dm",
+    "cad",
+    "appet",
+    "pe",
+    "ane",
+    "class"
+  ],
+  "clean_shape": [
+    400,
+    25
+  ],
+  "dropped_id_columns": [],
+  "class_counts": {
+    "0": 150,
+    "1": 250
+  },
+  "target_mapping": {
+    "ckd": 1,
+    "notckd": 0
+  },
+  "anomalies_detected": {
+    "tab_char_cells": 3,
+    "question_mark_cells": 0,
+    "whitespace_dirty_cells": 3,
+    "numeric_coercion_new_nans": {},
+    "raw_target_value_counts": {
+      "'ckd'": 248,
+      "'notckd'": 150,
+      "'ckd\\t'": 2
+    }
+  },
+  "total_missing_cells": 1012,
+  "complete_cases_count": 158,
+  "source": "ucimlrepo:id=336"
+}

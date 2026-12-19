@@ -1,0 +1,646 @@
+{
+  "n_rows": 400,
+  "n_features": 24,
+  "n_numeric_features": 14,
+  "n_categorical_features": 10,
+  "id_column_present": false,
+  "class_distribution": {
+    "ckd_1": 250,
+    "ckd_pct": 62.5,
+    "notckd_0": 150,
+    "notckd_pct": 37.5
+  },
+  "total_feature_cells": 9600,
+  "total_missing_cells": 1012,
+  "overall_missing_pct": 10.54,
+  "complete_cases_count": 158,
+  "complete_cases_pct": 39.5,
+  "duplicate_rows_full": 0,
+  "duplicate_rows_features": 0,
+  "missing_by_column": [
+    {
+      "column": "rbc",
+      "name_en": "Red Blood Cells",
+      "name_fa": "گلبول قرمز ادرار",
+      "kind": "categorical",
+      "missing_count": 152,
+      "missing_pct": 38.0,
+      "missing_ckd_count": 143,
+      "missing_ckd_pct": 57.2,
+      "missing_notckd_count": 9,
+      "missing_notckd_pct": 6.0
+    },
+    {
+      "column": "rc",
+      "name_en": "Red Blood Cell Count",
+      "name_fa": "شمارش گلبول قرمز",
+      "kind": "numeric",
+      "missing_count": 131,
+      "missing_pct": 32.75,
+      "missing_ckd_count": 124,
+      "missing_ckd_pct": 49.6,
+      "missing_notckd_count": 7,
+      "missing_notckd_pct": 4.67
+    },
+    {
+      "column": "wc",
+      "name_en": "White Blood Cell Count",
+      "name_fa": "شمارش گلبول سفید",
+      "kind": "numeric",
+      "missing_count": 106,
+      "missing_pct": 26.5,
+      "missing_ckd_count": 99,
+      "missing_ckd_pct": 39.6,
+      "missing_notckd_count": 7,
+      "missing_notckd_pct": 4.67
+    },
+    {
+      "column": "pot",
+      "name_en": "Potassium",
+      "name_fa": "پتاسیم سرم",
+      "kind": "numeric",
+      "missing_count": 88,
+      "missing_pct": 22.0,
+      "missing_ckd_count": 83,
+      "missing_ckd_pct": 33.2,
+      "missing_notckd_count": 5,
+      "missing_notckd_pct": 3.33
+    },
+    {
+      "column": "sod",
+      "name_en": "Sodium",
+      "name_fa": "سدیم سرم",
+      "kind": "numeric",
+      "missing_count": 87,
+      "missing_pct": 21.75,
+      "missing_ckd_count": 82,
+      "missing_ckd_pct": 32.8,
+      "missing_notckd_count": 5,
+      "missing_notckd_pct": 3.33
+    },
+    {
+      "column": "pcv",
+      "name_en": "Packed Cell Volume",
+      "name_fa": "هماتوکریت (PCV)",
+      "kind": "numeric",
+      "missing_count": 71,
+      "missing_pct": 17.75,
+      "missing_ckd_count": 67,
+      "missing_ckd_pct": 26.8,
+      "missing_notckd_count": 4,
+      "missing_notckd_pct": 2.67
+    },
+    {
+      "column": "pc",
+      "name_en": "Pus Cell",
+      "name_fa": "سلول چرکی ادرار",
+      "kind": "categorical",
+      "missing_count": 65,
+      "missing_pct": 16.25,
+      "missing_ckd_count": 56,
+      "missing_ckd_pct": 22.4,
+      "missing_notckd_count": 9,
+      "missing_notckd_pct": 6.0
+    },
+    {
+      "column": "hemo",
+      "name_en": "Hemoglobin",
+      "name_fa": "هموگلوبین",
+      "kind": "numeric",
+      "missing_count": 52,
+      "missing_pct": 13.0,
+      "missing_ckd_count": 46,
+      "missing_ckd_pct": 18.4,
+      "missing_notckd_count": 6,
+      "missing_notckd_pct": 4.0
+    },
+    {
+      "column": "su",
+      "name_en": "Sugar",
+      "name_fa": "قند ادرار",
+      "kind": "numeric",
+      "missing_count": 49,
+      "missing_pct": 12.25,
+      "missing_ckd_count": 44,
+      "missing_ckd_pct": 17.6,
+      "missing_notckd_count": 5,
+      "missing_notckd_pct": 3.33
+    },
+    {
+      "column": "sg",
+      "name_en": "Specific Gravity",
+      "name_fa": "وزن مخصوص ادرار",
+      "kind": "numeric",
+      "missing_count": 47,
+      "missing_pct": 11.75,
+      "missing_ckd_count": 42,
+      "missing_ckd_pct": 16.8,
+      "missing_notckd_count": 5,
+      "missing_notckd_pct": 3.33
+    },
+    {
+      "column": "al",
+      "name_en": "Albumin",
+      "name_fa": "آلبومین ادرار",
+      "kind": "numeric",
+      "missing_count": 46,
+      "missing_pct": 11.5,
+      "missing_ckd_count": 41,
+      "missing_ckd_pct": 16.4,
+      "missing_notckd_count": 5,
+      "missing_notckd_pct": 3.33
+    },
+    {
+      "column": "bgr",
+      "name_en": "Blood Glucose Random",
+      "name_fa": "قند خون تصادفی",
+      "kind": "numeric",
+      "missing_count": 44,
+      "missing_pct": 11.0,
+      "missing_ckd_count": 38,
+      "missing_ckd_pct": 15.2,
+      "missing_notckd_count": 6,
+      "missing_notckd_pct": 4.0
+    },
+    {
+      "column": "bu",
+      "name_en": "Blood Urea",
+      "name_fa": "اوره خون",
+      "kind": "numeric",
+      "missing_count": 19,
+      "missing_pct": 4.75,
+      "missing_ckd_count": 13,
+      "missing_ckd_pct": 5.2,
+      "missing_notckd_count": 6,
+      "missing_notckd_pct": 4.0
+    },
+    {
+      "column": "sc",
+      "name_en": "Serum Creatinine",
+      "name_fa": "کراتینین سرم",
+      "kind": "numeric",
+      "missing_count": 17,
+      "missing_pct": 4.25,
+      "missing_ckd_count": 12,
+      "missing_ckd_pct": 4.8,
+      "missing_notckd_count": 5,
+      "missing_notckd_pct": 3.33
+    },
+    {
+      "column": "bp",
+      "name_en": "Blood Pressure",
+      "name_fa": "فشار خون دیاستولیک",
+      "kind": "numeric",
+      "missing_count": 12,
+      "missing_pct": 3.0,
+      "missing_ckd_count": 10,
+      "missing_ckd_pct": 4.0,
+      "missing_notckd_count": 2,
+      "missing_notckd_pct": 1.33
+    },
+    {
+      "column": "age",
+      "name_en": "Age",
+      "name_fa": "سن",
+      "kind": "numeric",
+      "missing_count": 9,
+      "missing_pct": 2.25,
+      "missing_ckd_count": 8,
+      "missing_ckd_pct": 3.2,
+      "missing_notckd_count": 1,
+      "missing_notckd_pct": 0.67
+    },
+    {
+      "column": "ba",
+      "name_en": "Bacteria",
+      "name_fa": "باکتری ادرار",
+      "kind": "categorical",
+      "missing_count": 4,
+      "missing_pct": 1.0,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 4,
+      "missing_notckd_pct": 2.67
+    },
+    {
+      "column": "pcc",
+      "name_en": "Pus Cell Clumps",
+      "name_fa": "توده سلول‌های چرکی",
+      "kind": "categorical",
+      "missing_count": 4,
+      "missing_pct": 1.0,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 4,
+      "missing_notckd_pct": 2.67
+    },
+    {
+      "column": "cad",
+      "name_en": "Coronary Artery Disease",
+      "name_fa": "بیماری عروق کرونر",
+      "kind": "categorical",
+      "missing_count": 2,
+      "missing_pct": 0.5,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 2,
+      "missing_notckd_pct": 1.33
+    },
+    {
+      "column": "dm",
+      "name_en": "Diabetes Mellitus",
+      "name_fa": "دیابت شیرین",
+      "kind": "categorical",
+      "missing_count": 2,
+      "missing_pct": 0.5,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 2,
+      "missing_notckd_pct": 1.33
+    },
+    {
+      "column": "htn",
+      "name_en": "Hypertension",
+      "name_fa": "پرفشاری خون",
+      "kind": "categorical",
+      "missing_count": 2,
+      "missing_pct": 0.5,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 2,
+      "missing_notckd_pct": 1.33
+    },
+    {
+      "column": "ane",
+      "name_en": "Anemia",
+      "name_fa": "کم‌خونی",
+      "kind": "categorical",
+      "missing_count": 1,
+      "missing_pct": 0.25,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 1,
+      "missing_notckd_pct": 0.67
+    },
+    {
+      "column": "appet",
+      "name_en": "Appetite",
+      "name_fa": "وضعیت اشتها",
+      "kind": "categorical",
+      "missing_count": 1,
+      "missing_pct": 0.25,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 1,
+      "missing_notckd_pct": 0.67
+    },
+    {
+      "column": "pe",
+      "name_en": "Pedal Edema",
+      "name_fa": "ادم (ورم) پا",
+      "kind": "categorical",
+      "missing_count": 1,
+      "missing_pct": 0.25,
+      "missing_ckd_count": 0,
+      "missing_ckd_pct": 0.0,
+      "missing_notckd_count": 1,
+      "missing_notckd_pct": 0.67
+    }
+  ],
+  "numeric_stats": {
+    "age": {
+      "count": 391,
+      "missing": 9,
+      "mean": 51.4834,
+      "median": 55.0,
+      "std": 17.1697,
+      "min": 2.0,
+      "q25": 42.0,
+      "q75": 64.5,
+      "max": 90.0,
+      "median_ckd": 59.0,
+      "median_notckd": 46.0
+    },
+    "bp": {
+      "count": 388,
+      "missing": 12,
+      "mean": 76.4691,
+      "median": 80.0,
+      "std": 13.6836,
+      "min": 50.0,
+      "q25": 70.0,
+      "q75": 80.0,
+      "max": 180.0,
+      "median_ckd": 80.0,
+      "median_notckd": 70.0
+    },
+    "sg": {
+      "count": 353,
+      "missing": 47,
+      "mean": 1.0174,
+      "median": 1.02,
+      "std": 0.0057,
+      "min": 1.005,
+      "q25": 1.01,
+      "q75": 1.02,
+      "max": 1.025,
+      "median_ckd": 1.015,
+      "median_notckd": 1.02
+    },
+    "al": {
+      "count": 354,
+      "missing": 46,
+      "mean": 1.0169,
+      "median": 0.0,
+      "std": 1.3527,
+      "min": 0.0,
+      "q25": 0.0,
+      "q75": 2.0,
+      "max": 5.0,
+      "median_ckd": 2.0,
+      "median_notckd": 0.0
+    },
+    "su": {
+      "count": 351,
+      "missing": 49,
+      "mean": 0.4501,
+      "median": 0.0,
+      "std": 1.0992,
+      "min": 0.0,
+      "q25": 0.0,
+      "q75": 0.0,
+      "max": 5.0,
+      "median_ckd": 0.0,
+      "median_notckd": 0.0
+    },
+    "bgr": {
+      "count": 356,
+      "missing": 44,
+      "mean": 148.0365,
+      "median": 121.0,
+      "std": 79.2817,
+      "min": 22.0,
+      "q25": 99.0,
+      "q75": 163.0,
+      "max": 490.0,
+      "median_ckd": 143.5,
+      "median_notckd": 107.5
+    },
+    "bu": {
+      "count": 381,
+      "missing": 19,
+      "mean": 57.4257,
+      "median": 42.0,
+      "std": 50.503,
+      "min": 1.5,
+      "q25": 27.0,
+      "q75": 66.0,
+      "max": 391.0,
+      "median_ckd": 53.0,
+      "median_notckd": 33.0
+    },
+    "sc": {
+      "count": 383,
+      "missing": 17,
+      "mean": 3.0725,
+      "median": 1.3,
+      "std": 5.7411,
+      "min": 0.4,
+      "q25": 0.9,
+      "q75": 2.8,
+      "max": 76.0,
+      "median_ckd": 2.25,
+      "median_notckd": 0.9
+    },
+    "sod": {
+      "count": 313,
+      "missing": 87,
+      "mean": 137.5288,
+      "median": 138.0,
+      "std": 10.4088,
+      "min": 4.5,
+      "q25": 135.0,
+      "q75": 142.0,
+      "max": 163.0,
+      "median_ckd": 136.0,
+      "median_notckd": 141.0
+    },
+    "pot": {
+      "count": 312,
+      "missing": 88,
+      "mean": 4.6272,
+      "median": 4.4,
+      "std": 3.1939,
+      "min": 2.5,
+      "q25": 3.8,
+      "q75": 4.9,
+      "max": 47.0,
+      "median_ckd": 4.3,
+      "median_notckd": 4.5
+    },
+    "hemo": {
+      "count": 348,
+      "missing": 52,
+      "mean": 12.5264,
+      "median": 12.65,
+      "std": 2.9126,
+      "min": 3.1,
+      "q25": 10.3,
+      "q75": 15.0,
+      "max": 17.8,
+      "median_ckd": 10.9,
+      "median_notckd": 15.0
+    },
+    "pcv": {
+      "count": 329,
+      "missing": 71,
+      "mean": 38.8845,
+      "median": 40.0,
+      "std": 8.9901,
+      "min": 9.0,
+      "q25": 32.0,
+      "q75": 45.0,
+      "max": 54.0,
+      "median_ckd": 33.0,
+      "median_notckd": 46.0
+    },
+    "wc": {
+      "count": 294,
+      "missing": 106,
+      "mean": 8406.1224,
+      "median": 8000.0,
+      "std": 2944.4742,
+      "min": 2200.0,
+      "q25": 6500.0,
+      "q75": 9800.0,
+      "max": 26400.0,
+      "median_ckd": 8800.0,
+      "median_notckd": 7500.0
+    },
+    "rc": {
+      "count": 269,
+      "missing": 131,
+      "mean": 4.7074,
+      "median": 4.8,
+      "std": 1.0253,
+      "min": 2.1,
+      "q25": 3.9,
+      "q75": 5.4,
+      "max": 8.0,
+      "median_ckd": 3.9,
+      "median_notckd": 5.3
+    }
+  },
+  "categorical_stats": {
+    "rbc": {
+      "non_null": 248,
+      "missing": 152,
+      "counts": {
+        "normal": 201,
+        "missing": 152,
+        "abnormal": 47
+      }
+    },
+    "pc": {
+      "non_null": 335,
+      "missing": 65,
+      "counts": {
+        "normal": 259,
+        "abnormal": 76,
+        "missing": 65
+      }
+    },
+    "pcc": {
+      "non_null": 396,
+      "missing": 4,
+      "counts": {
+        "notpresent": 354,
+        "present": 42,
+        "missing": 4
+      }
+    },
+    "ba": {
+      "non_null": 396,
+      "missing": 4,
+      "counts": {
+        "notpresent": 374,
+        "present": 22,
+        "missing": 4
+      }
+    },
+    "htn": {
+      "non_null": 398,
+      "missing": 2,
+      "counts": {
+        "no": 251,
+        "yes": 147,
+        "missing": 2
+      }
+    },
+    "dm": {
+      "non_null": 398,
+      "missing": 2,
+      "counts": {
+        "no": 261,
+        "yes": 137,
+        "missing": 2
+      }
+    },
+    "cad": {
+      "non_null": 398,
+      "missing": 2,
+      "counts": {
+        "no": 364,
+        "yes": 34,
+        "missing": 2
+      }
+    },
+    "appet": {
+      "non_null": 399,
+      "missing": 1,
+      "counts": {
+        "good": 317,
+        "poor": 82,
+        "missing": 1
+      }
+    },
+    "pe": {
+      "non_null": 399,
+      "missing": 1,
+      "counts": {
+        "no": 323,
+        "yes": 76,
+        "missing": 1
+      }
+    },
+    "ane": {
+      "non_null": 399,
+      "missing": 1,
+      "counts": {
+        "no": 339,
+        "yes": 60,
+        "missing": 1
+      }
+    }
+  },
+  "cleaning_report": {
+    "raw_shape": [
+      400,
+      25
+    ],
+    "raw_columns": [
+      "age",
+      "bp",
+      "sg",
+      "al",
+      "su",
+      "rbc",
+      "pc",
+      "pcc",
+      "ba",
+      "bgr",
+      "bu",
+      "sc",
+      "sod",
+      "pot",
+      "hemo",
+      "pcv",
+      "wbcc",
+      "rbcc",
+      "htn",
+      "dm",
+      "cad",
+      "appet",
+      "pe",
+      "ane",
+      "class"
+    ],
+    "clean_shape": [
+      400,
+      25
+    ],
+    "dropped_id_columns": [],
+    "class_counts": {
+      "0": 150,
+      "1": 250
+    },
+    "target_mapping": {
+      "ckd": 1,
+      "notckd": 0
+    },
+    "anomalies_detected": {
+      "tab_char_cells": 3,
+      "question_mark_cells": 0,
+      "whitespace_dirty_cells": 3,
+      "numeric_coercion_new_nans": {},
+      "raw_target_value_counts": {
+        "'ckd'": 248,
+        "'notckd'": 150,
+        "'ckd\\t'": 2
+      }
+    },
+    "total_missing_cells": 1012,
+    "complete_cases_count": 158,
+    "source": "ucimlrepo:id=336"
+  }
+}

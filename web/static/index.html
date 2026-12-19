@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پیش‌بینی بیماری مزمن کلیه (CKD) — بازتولید، بهبود و نقد علمی Pal (2023)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="data/bundle.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#overview" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </span>
+        <span>
+          پژوهش پیش‌بینی <span class="ltr">CKD</span>
+          <span class="brand-sub">بازتولید، بهبود و نقد علمی <span class="ltr">Pal (2023)</span></span>
+        </span>
+      </a>
+
+      <nav aria-label="ناوبری اصلی">
+        <ul class="nav-links">
+          <li><a href="#overview">نمای کلی</a></li>
+          <li><a href="#methodology">متدولوژی</a></li>
+          <li><a href="#results">نتایج و نمودارها</a></li>
+          <li><a href="#audit">نقد علمی مقاله</a></li>
+          <li><a href="#predictor">دموی زنده پیش‌بینی</a></li>
+        </ul>
+      </nav>
+
+      <div id="serverStatus" class="status-pill" title="وضعیت اتصال به سرور FastAPI">
+        <span class="dot"></span>
+        <span id="serverStatusText">در حال بررسی...</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="overview" class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">پروژه درس داده‌کاوی • پیاده‌سازی بدون نشت داده (<span class="ltr">Zero Data Leakage</span>)</span>
+            <h1>
+              پیش‌بینی <span class="hero-accent">بیماری مزمن کلیه</span> با یادگیری ماشین و روش‌های جمعی
+            </h1>
+            <p class="hero-desc">
+              بازتولید روش‌مند مقاله <span class="ltr">Saurabh Pal (2023)</span> روی دیتاست
+              <span class="ltr">UCI Chronic Kidney Disease</span>، رفع شکاف‌های پیش‌پردازش و خطر نشت داده ستون
+              <code class="mono">Id</code>، اجرای مرحله بهبود با انتخاب ویژگی و تنظیم ابرپارامترها در اعتبارسنجی متقابل،
+              همراه با نقد علمی مستند و دموی زنده تشخیص ریسک.
+            </p>
+            <div class="hero-actions">
+              <a href="#predictor" class="btn btn-primary">
+                اجرای دموی زنده پیش‌بینی
+              </a>
+              <a href="#results" class="btn btn-secondary">
+                مشاهده نتایج و نمودارها
+              </a>
+            </div>
+          </div>
+
+          <aside class="citation-card" aria-label="مشخصات مقاله مرجع">
+            <div class="citation-tag">مقاله مرجع • <span class="ltr">Source Paper</span></div>
+            <div id="paperTitle" class="citation-title">—</div>
+            <div class="citation-meta">
+              <span><strong>نویسنده:</strong> <span id="paperAuthor" class="ltr">—</span></span>
+              <span><strong>نشریه:</strong> <span id="paperJournal" class="ltr">—</span></span>
+              <span><strong>شناسه <span class="ltr">DOI</span>:</strong> <span id="paperDoi" class="mono">—</span></span>
+              <span><strong>دیتاست:</strong> <span id="paperDataset" class="ltr">—</span></span>
+            </div>
+          </aside>
+        </div>
+
+        <!-- 4 Live KPI Cards -->
+        <div class="kpi-grid" aria-label="شاخص‌های کلیدی پروژه">
+          <div class="kpi-card">
+            <div class="kpi-label">تعداد رکوردهای دیتاست (<span class="ltr">UCI CKD</span>)</div>
+            <div id="kpiRows" class="kpi-value">—</div>
+            <div id="kpiRowsFoot" class="kpi-foot">—</div>
+          </div>
+          <div class="kpi-card amber">
+            <div class="kpi-label">بهترین دقت گزارش‌شده در مقاله</div>
+            <div id="kpiPaperBest" class="kpi-value">—</div>
+            <div class="kpi-foot">جدول ۴ مقاله: <span class="ltr">Bagging (DT)</span></div>
+          </div>
+          <div class="kpi-card teal">
+            <div class="kpi-label">بهترین مدل بدون نشت داده ما</div>
+            <div id="kpiOurBest" class="kpi-value">—</div>
+            <div id="kpiOurBestFoot" class="kpi-foot">—</div>
+          </div>
+          <div class="kpi-card emerald">
+            <div class="kpi-label">تعداد ویژگی‌های مدل نهایی</div>
+            <div id="kpiFeatures" class="kpi-value">—</div>
+            <div id="kpiFeaturesFoot" class="kpi-foot">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Methodology & KDD Flow -->
+    <section id="methodology" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">فرآیند کشف دانش (<span class="ltr">KDD</span>)</span>
+          <h2>متدولوژی ۶ مرحله‌ای و معماری بدون نشت داده</h2>
+          <p>
+            برای بررسی جزئیات فنی، قوانین کنترل نشت داده و ابزارهای استفاده‌شده در هر مرحله، روی هر گام کلیک کنید.
+          </p>
+        </div>
+
+        <div id="pipelineTrack" class="pipeline-track" role="tablist" aria-label="مراحل پایپ‌لاین"></div>
+        <div id="stageDetail" class="stage-detail-card" role="tabpanel"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Experiment Explorer -->
+    <section id="results" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">آزمایش‌ها و بنچمارک‌ها</span>
+          <h2>داشبورد تعاملی نتایج، مقایسه با مقاله و نمودارها</h2>
+          <p>
+            تمامی اعداد مستقیماً از خروجی‌های JSON پایپ‌لاین (<code class="mono">dashboard_bundle.json</code>) بارگذاری شده‌اند.
+            نتایج اعتبارسنجی متقابل ۱۰تایی (<span class="ltr">10-Fold Stratified CV</span>) و آزمون نهایی ۲۰٪ (<span class="ltr">Holdout</span>)
+            به‌صورت شفاف و تفکیک‌شده گزارش می‌شوند.
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs" role="tablist" aria-label="جداول مقایسه">
+          <button class="tab-btn active" data-tab="tab-paper" role="tab" aria-selected="true">
+            مقایسه با مقاله (پایه و <span class="ltr">Bagging</span>)
+          </button>
+          <button class="tab-btn" data-tab="tab-improved" role="tab" aria-selected="false">
+            مدل‌های بهبودیافته و انتخاب ویژگی
+          </button>
+          <button class="tab-btn" data-tab="tab-literature" role="tab" aria-selected="false">
+            مقایسه با پژوهش‌های پیشین (جدول ۵)
+          </button>
+        </div>
+
+        <!-- Tab 1: Paper vs Reproduction -->
+        <div id="tab-paper" class="panel active">
+          <div class="card">
+            <div class="card-header">
+              <h3>مقایسه مدل‌های پایه و <span class="ltr">Bagging</span>: گزارش مقاله در برابر بازتولید بدون نشت داده</h3>
+              <span class="card-subtitle">آموزش: ۳۲۰ نمونه • آزمون نهایی: ۸۰ نمونه (۵۰ <span class="ltr">CKD</span>، ۳۰ <span class="ltr">NOT_CKD</span>)</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>مدل</th>
+                    <th>دقت مقاله (%)</th>
+                    <th><span class="ltr">CV</span> آموزش ۱۰تایی (%)</th>
+                    <th><span class="ltr">Holdout</span> (%)</th>
+                    <th><span class="ltr">Precision</span></th>
+                    <th><span class="ltr">Recall (CKD)</span></th>
+                    <th><span class="ltr">Specificity</span></th>
+                    <th><span class="ltr">F1-Score</span></th>
+                    <th><span class="ltr">ROC-AUC</span></th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyPaperCompare"></tbody>
+              </table>
+            </div>
+            <div class="table-note">
+              نکته علمی: در پروژه ما کلاس مثبت برابر با بیماری (<code class="mono">ckd = 1</code>) تعریف شده است تا معیار <span class="ltr">Recall</span> مستقیماً نرخ شناسایی صحیح بیماران را نشان دهد.
+              مقادیر <span class="ltr">Precision/Recall/F1/Specificity/ROC-AUC</span> مربوط به مجموعه آزمون دست‌نخورده (<span class="ltr">Holdout 20%</span>) هستند.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Improved Models & Feature Selection -->
+        <div id="tab-improved" class="panel">
+          <div class="card" style="margin-bottom:1.15rem;">
+            <div class="card-header">
+              <h3>نتایج <span class="ltr">GridSearchCV</span> روی مدل‌های تنظیم‌شده (همراه با انتخاب ویژگی و مقایسه روش جایگزینی)</h3>
+              <span class="card-subtitle">معیار انتخاب بهترین مدل: <span class="ltr">CV ROC-AUC → CV Accuracy → CV Recall</span></span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>مدل بهبودیافته</th>
+                    <th>روش جایگزینی (<span class="ltr">Imputer</span>)</th>
+                    <th><span class="ltr">SelectKBest k</span></th>
+                    <th><span class="ltr">CV</span> آموزش (%)</th>
+                    <th><span class="ltr">CV ROC-AUC</span></th>
+                    <th><span class="ltr">Holdout</span> (%)</th>
+                    <th><span class="ltr">Recall</span></th>
+                    <th><span class="ltr">Specificity</span></th>
+                    <th><span class="ltr">F1</span></th>
+                    <th><span class="ltr">Holdout AUC</span></th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyImproved"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>آزمایش حذفی (<span class="ltr">Ablation</span>): اثر تعداد ویژگی (<span class="ltr">k</span>) و نوع <span class="ltr">Imputer</span> در <span class="ltr">10-Fold CV</span></h3>
+              <div class="sub-controls" id="ablationFilterBtns">
+                <button class="mini-btn active" data-model="ALL">همه مدل‌ها</button>
+                <button class="mini-btn" data-model="LR">LR</button>
+                <button class="mini-btn" data-model="DT">DT</button>
+                <button class="mini-btn" data-model="SVM">SVM</button>
+                <button class="mini-btn" data-model="Bagging_DT">Bagging_DT</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>مدل</th>
+                    <th><span class="ltr">Imputer</span></th>
+                    <th><span class="ltr">k</span> (ویژگی کدگذاری‌شده)</th>
+                    <th>میانگین دقت <span class="ltr">CV</span> (%)</th>
+                    <th><span class="ltr">Recall</span></th>
+                    <th><span class="ltr">Specificity</span></th>
+                    <th><span class="ltr">F1</span></th>
+                    <th><span class="ltr">ROC-AUC</span></th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyAblation"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Literature Comparison Table 5 -->
+        <div id="tab-literature" class="panel">
+          <div class="card">
+            <div class="card-header">
+              <h3>مقایسه با پژوهش‌های پیشین (جدول ۵ مقاله <span class="ltr">Pal 2023</span>)</h3>
+              <span class="card-subtitle">ردیف‌های زردرنگ دارای ایراد علمی در مقایسه بین‌دیتاستی هستند</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>مدل / مطالعه مرجع</th>
+                    <th>دقت (%)</th>
+                    <th><span class="ltr">Precision</span></th>
+                    <th><span class="ltr">Recall</span></th>
+                    <th><span class="ltr">F-score</span></th>
+                    <th>یادداشت ارزیابی علمی</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyLiterature"></tbody>
+              </table>
+            </div>
+            <div class="table-note">
+              هشدار روش‌شناسی: در جدول ۵ مقاله، دقت مدل‌های <span class="ltr">CKD</span> در کنار مطالعاتی روی تصاویر <span class="ltr">MRI</span> تومور مغزی [28] و <span class="ltr">CT</span> کووید-۱۹ [20] آورده شده است که مقایسه معتبری بین مسائل مختلف محسوب نمی‌شود.
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Interactive Chart.js Charts -->
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>مقایسه دقت مقاله با بازتولید بدون نشت داده</h3>
+                <p>مدل‌های پایه و جمعی (<span class="ltr">Bagging</span>) در برابر <span class="ltr">10-Fold CV</span> و <span class="ltr">Holdout</span></p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chartPaperVsOurs" aria-label="نمودار مقایسه‌ای مقاله با بازتولید ما"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>پایداری دقت در ۱۰ بخش اعتبارسنجی متقابل (<span class="ltr">10-Fold CV</span>)</h3>
+                <p>تغییرات دقت هر فولد برای مدل‌های پایه و بهترین مدل بهبودیافته</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chartCvStability" aria-label="نمودار پایداری اعتبارسنجی متقابل"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>منحنی‌های <span class="ltr">ROC</span> روی داده آزمون نهایی (<span class="ltr">n = 80</span>)</h3>
+                <p>مقایسه مساحت زیر منحنی (<span class="ltr">AUC</span>) مدل‌های پایه در برابر بهترین مدل نهایی</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chartRocCurves" aria-label="نمودار منحنی‌های ROC"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <h3>۱۰ نشانگر بالینی برتر در تشخیص <span class="ltr">CKD</span></h3>
+                <p>محاسبه‌شده منحصراً روی داده آموزش (<span class="ltr">n = 320</span>)</p>
+              </div>
+              <div class="sub-controls" id="fiMetricBtns">
+                <button class="mini-btn active" data-metric="combined_score">ترکیبی</button>
+                <button class="mini-btn" data-metric="tree_importance">درختی</button>
+                <button class="mini-btn" data-metric="mutual_info">MI</button>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="chartFeatureImportance" aria-label="نمودار اهمیت ویژگی‌ها"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytical Notes (Technical Interpretation) -->
+        <div class="insights-wrap">
+          <h3 class="insights-title">تحلیل فنی نتایج و موازنه‌های مدل‌سازی</h3>
+          <div id="analyticalNotes" class="insights-grid"></div>
+        </div>
+
+        <!-- High-Res 300-DPI Figure Showcase -->
+        <div class="gallery-header">
+          <h3>گالری نمودارهای علمی <span class="ltr">300 DPI</span> (برای بزرگ‌نمایی کلیک کنید)</h3>
+          <span class="chip teal">خروجی مستقیم <span class="ltr">Matplotlib</span></span>
+        </div>
+        <div id="figureGallery" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Critical Scientific Audit Section -->
+    <section id="audit" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">ارزیابی انتقادی و اخلاق پژوهش</span>
+          <h2>نقد و بررسی علمی مقاله <span class="ltr">Pal (2023)</span></h2>
+          <p>
+            بررسی دقیق متن و جداول مقاله ۶ یافته کلیدی را آشکار کرد که از منظر بازتولیدپذیری، صحت آماری و جلوگیری از نشت داده اهمیت بالایی دارند.
+          </p>
+        </div>
+
+        <div id="auditGrid" class="audit-grid"></div>
+      </div>
+    </section>
+
+    <!-- Live Interactive CKD Predictor -->
+    <section id="predictor" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">دموی عملی ارائه کلاسی</span>
+          <h2>دموی زنده پیش‌بینی ریسک بیماری مزمن کلیه</h2>
+          <p>
+            مقادیر ۱۲ نشانگر کلیدی بالینی را وارد کنید یا یکی از ۳ بیمار نمونه را با یک کلیک بارگذاری نمایید.
+            سایر ویژگی‌های اختیاری به‌صورت خودکار با میانه/مد داده آموزش تکمیل و به مدل نهایی (<code id="predictorModelName" class="mono">—</code>) ارسال می‌شوند.
+          </p>
+        </div>
+
+        <div id="offlineBanner" class="offline-banner">
+          <strong>حالت پیش‌نمایش ایستا (سرور <span class="ltr">FastAPI</span> در دسترس نیست):</strong>
+          تمام جداول و نمودارهای بالا بدون نیاز به سرور نمایش داده می‌شوند. برای اجرای دموی زنده پیش‌بینی، در ترمینال دستور
+          <code>uvicorn web.app:app --reload</code>
+          را اجرا کرده و آدرس <code>http://127.0.0.1:8000</code> را باز کنید.
+        </div>
+
+        <div class="predictor-layout">
+          <div class="card" style="padding:1.35rem 1.4rem;">
+            <div class="preset-bar" id="presetBar" aria-label="بیماران نمونه آماده"></div>
+            <form id="predictForm">
+              <div id="formFieldsGrid" class="form-grid"></div>
+              <div class="form-actions">
+                <button type="submit" id="predictBtn" class="btn btn-primary">
+                  محاسبه ریسک <span class="ltr">CKD</span>
+                </button>
+                <button type="button" id="resetFormBtn" class="btn btn-secondary">
+                  بازنشانی فرم
+                </button>
+                <span id="formFeedback" class="card-subtitle"></span>
+              </div>
+            </form>
+          </div>
+
+          <aside class="result-card" aria-live="polite">
+            <h3>نتیجه ارزیابی مدل</h3>
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" viewBox="0 0 200 200" aria-hidden="true">
+                <circle class="gauge-track" cx="100" cy="100" r="80" />
+                <circle id="gaugeArc" class="gauge-arc" cx="100" cy="100" r="80" stroke-dasharray="502.65" stroke-dashoffset="502.65" />
+              </svg>
+              <div class="gauge-center">
+                <div id="gaugePct" class="gauge-pct">--%</div>
+                <div class="gauge-sub">احتمال <span class="ltr">CKD</span></div>
+              </div>
+            </div>
+
+            <div id="resultBadge" class="result-badge">برای مشاهده نتیجه، فرم را ارسال کنید</div>
+
+            <div id="resultMeta" class="result-meta">
+              <span>سطح ریسک: <strong id="metaRisk">—</strong></span>
+              <span>احتمال سلامت: <strong id="metaHealthy" class="mono">—</strong></span>
+              <span>ویژگی‌های پیش‌فرض‌شده: <strong id="metaDefaults" class="mono">—</strong></span>
+            </div>
+
+            <div class="alerts-box">
+              <h4>نشانگرهای خارج از محدوده طبیعی</h4>
+              <div id="alertsList" class="alerts-list">
+                <span class="chip">هنوز تحلیلی اجرا نشده است</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="disclaimer">
+          <strong>سلب مسئولیت پزشکی و دانشگاهی:</strong>
+          این سامانه صرفاً یک نمایش آموزشی و پژوهشی برای درس داده‌کاوی بر پایه دیتاست عمومی
+          <span class="ltr">UCI CKD</span> است و به‌هیچ‌وجه جایگزین تشخیص، آزمایش یا مشاوره پزشک متخصص نیست.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>پروژه داده‌کاوی — بازتولید، بهبود و نقد علمی <span class="ltr">Pal (2023)</span></strong>
+        <div>تمام محاسبات با اعتبارسنجی متقابل لایه‌ای و بدون نشت داده انجام شده‌اند.</div>
+      </div>
+      <div class="mono">UCI CKD (ID: 336) • scikit-learn • FastAPI</div>
+    </div>
+  </footer>
+
+  <!-- Figure Zoom Lightbox Modal -->
+  <div id="figModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h4 id="modalTitle">نمودار</h4>
+        <button id="modalCloseBtn" type="button" class="modal-close">بستن ✕</button>
+      </div>
+      <img id="modalImg" src="" alt="" />
+    </div>
+  </div>
+</body>
+</html>

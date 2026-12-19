@@ -1,0 +1,918 @@
+{
+  "protocol": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 10,
+    "n_total": 400,
+    "n_train": 320,
+    "n_test": 80,
+    "pos_label": 1,
+    "pos_label_meaning": "ckd (diseased)",
+    "id_dropped": true,
+    "bagging_n_estimators": 50,
+    "preprocessing": {
+      "numeric": "SimpleImputer(strategy='median') + StandardScaler (for LR/SVM)",
+      "categorical": "SimpleImputer(strategy='most_frequent') + OneHotEncoder(handle_unknown='ignore')"
+    }
+  },
+  "paper_reference": {
+    "table_3_base": [
+      {
+        "model": "LR",
+        "display_name": "Logistic Regression (LR)",
+        "precision": 0.96,
+        "recall": 0.96,
+        "f1": 0.96,
+        "accuracy_pct": 93.28
+      },
+      {
+        "model": "DT",
+        "display_name": "Decision Tree (DT)",
+        "precision": 0.99,
+        "recall": 0.98,
+        "f1": 0.98,
+        "accuracy_pct": 95.92
+      },
+      {
+        "model": "SVM",
+        "display_name": "Support Vector Machines (SVM)",
+        "precision": 0.96,
+        "recall": 0.96,
+        "f1": 0.96,
+        "accuracy_pct": 94.8
+      }
+    ],
+    "table_4_bagging": [
+      {
+        "model": "Bagging_LR",
+        "base_model": "LR",
+        "display_name": "Bagging (LR)",
+        "accuracy_pct": 94.53
+      },
+      {
+        "model": "Bagging_DT",
+        "base_model": "DT",
+        "display_name": "Bagging (DT)",
+        "accuracy_pct": 97.23
+      },
+      {
+        "model": "Bagging_SVM",
+        "base_model": "SVM",
+        "display_name": "Bagging (SVM)",
+        "accuracy_pct": 95.7
+      }
+    ],
+    "fig_2_approx": {
+      "LR": {
+        "median": 0.931,
+        "outlier_low": 0.908
+      },
+      "DT": {
+        "median": 0.959,
+        "whisker_low": 0.94,
+        "whisker_high": 0.98
+      },
+      "SVM": {
+        "median": 0.946,
+        "whisker_low": 0.924,
+        "whisker_high": 0.974
+      }
+    }
+  },
+  "models": {
+    "LR": {
+      "key": "LR",
+      "display_name": "Logistic Regression (LR)",
+      "group": "base",
+      "base_model": "LR",
+      "scaled_numeric": true,
+      "cv_train": {
+        "accuracy_folds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "accuracy_pct_mean": 100.0,
+        "accuracy_pct_std": 0.0,
+        "precision_mean": 1.0,
+        "precision_std": 0.0,
+        "recall_mean": 1.0,
+        "recall_std": 0.0,
+        "specificity_mean": 1.0,
+        "specificity_std": 0.0,
+        "f1_mean": 1.0,
+        "f1_std": 0.0,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "cv_full_reference": {
+        "accuracy_folds": [
+          1.0,
+          0.975,
+          1.0,
+          1.0,
+          1.0,
+          0.95,
+          0.975,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          97.5,
+          100.0,
+          100.0,
+          100.0,
+          95.0,
+          97.5,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 0.99,
+        "accuracy_std": 0.0175,
+        "accuracy_pct_mean": 99.0,
+        "accuracy_pct_std": 1.75,
+        "precision_mean": 0.9962,
+        "precision_std": 0.0122,
+        "recall_mean": 0.988,
+        "recall_std": 0.027,
+        "specificity_mean": 0.9933,
+        "specificity_std": 0.0211,
+        "f1_mean": 0.9918,
+        "f1_std": 0.0144,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "holdout_test": {
+        "accuracy": 0.9875,
+        "accuracy_pct": 98.75,
+        "precision": 1.0,
+        "recall": 0.98,
+        "sensitivity": 0.98,
+        "specificity": 1.0,
+        "f1": 0.9899,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 49,
+          "tn": 30,
+          "fp": 0,
+          "fn": 1,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ]
+        },
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.02,
+            1.0,
+            1.0
+          ],
+          "thresholds": [
+            null,
+            1.0,
+            0.4008,
+            0.00032
+          ],
+          "auc": 1.0
+        }
+      }
+    },
+    "DT": {
+      "key": "DT",
+      "display_name": "Decision Tree (DT)",
+      "group": "base",
+      "base_model": "DT",
+      "scaled_numeric": false,
+      "cv_train": {
+        "accuracy_folds": [
+          1.0,
+          0.9688,
+          0.9375,
+          0.9688,
+          0.9688,
+          0.9375,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          96.88,
+          93.75,
+          96.88,
+          96.88,
+          93.75,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 0.9781,
+        "accuracy_std": 0.0257,
+        "accuracy_pct_mean": 97.81,
+        "accuracy_pct_std": 2.57,
+        "precision_mean": 0.9852,
+        "precision_std": 0.0238,
+        "recall_mean": 0.98,
+        "recall_std": 0.0258,
+        "specificity_mean": 0.975,
+        "specificity_std": 0.0403,
+        "f1_mean": 0.9824,
+        "f1_std": 0.0206,
+        "roc_auc_mean": 0.9775,
+        "roc_auc_std": 0.0275
+      },
+      "cv_full_reference": {
+        "accuracy_folds": [
+          0.975,
+          1.0,
+          1.0,
+          1.0,
+          0.975,
+          0.975,
+          0.95,
+          1.0,
+          1.0,
+          0.975
+        ],
+        "accuracy_pct_folds": [
+          97.5,
+          100.0,
+          100.0,
+          100.0,
+          97.5,
+          97.5,
+          95.0,
+          100.0,
+          100.0,
+          97.5
+        ],
+        "accuracy_mean": 0.985,
+        "accuracy_std": 0.0175,
+        "accuracy_pct_mean": 98.5,
+        "accuracy_pct_std": 1.75,
+        "precision_mean": 0.9811,
+        "precision_std": 0.0265,
+        "recall_mean": 0.996,
+        "recall_std": 0.0126,
+        "specificity_mean": 0.9667,
+        "specificity_std": 0.0471,
+        "f1_mean": 0.9882,
+        "f1_std": 0.0136,
+        "roc_auc_mean": 0.9813,
+        "roc_auc_std": 0.0228
+      },
+      "holdout_test": {
+        "accuracy": 0.975,
+        "accuracy_pct": 97.5,
+        "precision": 1.0,
+        "recall": 0.96,
+        "sensitivity": 0.96,
+        "specificity": 1.0,
+        "f1": 0.9796,
+        "roc_auc": 0.98,
+        "confusion_matrix": {
+          "tp": 48,
+          "tn": 30,
+          "fp": 0,
+          "fn": 2,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              2,
+              48
+            ]
+          ]
+        },
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.96,
+            1.0
+          ],
+          "thresholds": [
+            null,
+            1.0,
+            0.0
+          ],
+          "auc": 0.98
+        }
+      }
+    },
+    "SVM": {
+      "key": "SVM",
+      "display_name": "Support Vector Machine (SVM)",
+      "group": "base",
+      "base_model": "SVM",
+      "scaled_numeric": true,
+      "cv_train": {
+        "accuracy_folds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "accuracy_pct_mean": 100.0,
+        "accuracy_pct_std": 0.0,
+        "precision_mean": 1.0,
+        "precision_std": 0.0,
+        "recall_mean": 1.0,
+        "recall_std": 0.0,
+        "specificity_mean": 1.0,
+        "specificity_std": 0.0,
+        "f1_mean": 1.0,
+        "f1_std": 0.0,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "cv_full_reference": {
+        "accuracy_folds": [
+          1.0,
+          0.975,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          97.5,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 0.9975,
+        "accuracy_std": 0.0079,
+        "accuracy_pct_mean": 99.75,
+        "accuracy_pct_std": 0.79,
+        "precision_mean": 1.0,
+        "precision_std": 0.0,
+        "recall_mean": 0.996,
+        "recall_std": 0.0126,
+        "specificity_mean": 1.0,
+        "specificity_std": 0.0,
+        "f1_mean": 0.998,
+        "f1_std": 0.0065,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "holdout_test": {
+        "accuracy": 1.0,
+        "accuracy_pct": 100.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 50,
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.02,
+            0.8,
+            0.84,
+            1.0,
+            1.0
+          ],
+          "thresholds": [
+            null,
+            1.0,
+            0.99639,
+            0.99589,
+            0.53004,
+            0.00025
+          ],
+          "auc": 1.0
+        }
+      }
+    },
+    "Bagging_LR": {
+      "key": "Bagging_LR",
+      "display_name": "Bagging (LR)",
+      "group": "bagging",
+      "base_model": "LR",
+      "scaled_numeric": true,
+      "cv_train": {
+        "accuracy_folds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9688,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          96.88,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 0.9969,
+        "accuracy_std": 0.0099,
+        "accuracy_pct_mean": 99.69,
+        "accuracy_pct_std": 0.99,
+        "precision_mean": 1.0,
+        "precision_std": 0.0,
+        "recall_mean": 0.995,
+        "recall_std": 0.0158,
+        "specificity_mean": 1.0,
+        "specificity_std": 0.0,
+        "f1_mean": 0.9974,
+        "f1_std": 0.0081,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "cv_full_reference": {
+        "accuracy_folds": [
+          1.0,
+          0.975,
+          1.0,
+          1.0,
+          1.0,
+          0.975,
+          0.975,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          97.5,
+          100.0,
+          100.0,
+          100.0,
+          97.5,
+          97.5,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 0.9925,
+        "accuracy_std": 0.0121,
+        "accuracy_pct_mean": 99.25,
+        "accuracy_pct_std": 1.21,
+        "precision_mean": 0.9962,
+        "precision_std": 0.0122,
+        "recall_mean": 0.992,
+        "recall_std": 0.0169,
+        "specificity_mean": 0.9933,
+        "specificity_std": 0.0211,
+        "f1_mean": 0.994,
+        "f1_std": 0.0097,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "holdout_test": {
+        "accuracy": 0.9875,
+        "accuracy_pct": 98.75,
+        "precision": 1.0,
+        "recall": 0.98,
+        "sensitivity": 0.98,
+        "specificity": 1.0,
+        "f1": 0.9899,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 49,
+          "tn": 30,
+          "fp": 0,
+          "fn": 1,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ]
+        },
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.02,
+            1.0,
+            1.0
+          ],
+          "thresholds": [
+            null,
+            1.0,
+            0.386,
+            0.00034
+          ],
+          "auc": 1.0
+        }
+      }
+    },
+    "Bagging_DT": {
+      "key": "Bagging_DT",
+      "display_name": "Bagging (DT)",
+      "group": "bagging",
+      "base_model": "DT",
+      "scaled_numeric": false,
+      "cv_train": {
+        "accuracy_folds": [
+          0.9688,
+          1.0,
+          0.9688,
+          1.0,
+          0.9688,
+          0.9062,
+          0.9688,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          96.88,
+          100.0,
+          96.88,
+          100.0,
+          96.88,
+          90.62,
+          96.88,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 0.9781,
+        "accuracy_std": 0.0296,
+        "accuracy_pct_mean": 97.81,
+        "accuracy_pct_std": 2.96,
+        "precision_mean": 0.9805,
+        "precision_std": 0.0253,
+        "recall_mean": 0.985,
+        "recall_std": 0.0337,
+        "specificity_mean": 0.9667,
+        "specificity_std": 0.043,
+        "f1_mean": 0.9824,
+        "f1_std": 0.0242,
+        "roc_auc_mean": 0.9931,
+        "roc_auc_std": 0.0142
+      },
+      "cv_full_reference": {
+        "accuracy_folds": [
+          0.975,
+          1.0,
+          1.0,
+          1.0,
+          0.975,
+          0.95,
+          0.95,
+          0.975,
+          1.0,
+          0.975
+        ],
+        "accuracy_pct_folds": [
+          97.5,
+          100.0,
+          100.0,
+          100.0,
+          97.5,
+          95.0,
+          95.0,
+          97.5,
+          100.0,
+          97.5
+        ],
+        "accuracy_mean": 0.98,
+        "accuracy_std": 0.0197,
+        "accuracy_pct_mean": 98.0,
+        "accuracy_pct_std": 1.97,
+        "precision_mean": 0.9809,
+        "precision_std": 0.0267,
+        "recall_mean": 0.988,
+        "recall_std": 0.0193,
+        "specificity_mean": 0.9667,
+        "specificity_std": 0.0471,
+        "f1_mean": 0.9842,
+        "f1_std": 0.0155,
+        "roc_auc_mean": 0.9937,
+        "roc_auc_std": 0.0162
+      },
+      "holdout_test": {
+        "accuracy": 0.9875,
+        "accuracy_pct": 98.75,
+        "precision": 1.0,
+        "recall": 0.98,
+        "sensitivity": 0.98,
+        "specificity": 1.0,
+        "f1": 0.9899,
+        "roc_auc": 0.9993,
+        "confusion_matrix": {
+          "tp": 49,
+          "tn": 30,
+          "fp": 0,
+          "fn": 1,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ]
+        },
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.03333,
+            0.03333,
+            0.1,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.72,
+            0.76,
+            0.86,
+            0.88,
+            0.92,
+            0.98,
+            0.98,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "thresholds": [
+            null,
+            1.0,
+            0.96,
+            0.94,
+            0.92,
+            0.88,
+            0.74,
+            0.44,
+            0.36,
+            0.04,
+            0.0
+          ],
+          "auc": 0.9993
+        }
+      }
+    },
+    "Bagging_SVM": {
+      "key": "Bagging_SVM",
+      "display_name": "Bagging (SVM)",
+      "group": "bagging",
+      "base_model": "SVM",
+      "scaled_numeric": true,
+      "cv_train": {
+        "accuracy_folds": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 1.0,
+        "accuracy_std": 0.0,
+        "accuracy_pct_mean": 100.0,
+        "accuracy_pct_std": 0.0,
+        "precision_mean": 1.0,
+        "precision_std": 0.0,
+        "recall_mean": 1.0,
+        "recall_std": 0.0,
+        "specificity_mean": 1.0,
+        "specificity_std": 0.0,
+        "f1_mean": 1.0,
+        "f1_std": 0.0,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "cv_full_reference": {
+        "accuracy_folds": [
+          1.0,
+          0.975,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "accuracy_pct_folds": [
+          100.0,
+          97.5,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          100.0
+        ],
+        "accuracy_mean": 0.9975,
+        "accuracy_std": 0.0079,
+        "accuracy_pct_mean": 99.75,
+        "accuracy_pct_std": 0.79,
+        "precision_mean": 1.0,
+        "precision_std": 0.0,
+        "recall_mean": 0.996,
+        "recall_std": 0.0126,
+        "specificity_mean": 1.0,
+        "specificity_std": 0.0,
+        "f1_mean": 0.998,
+        "f1_std": 0.0065,
+        "roc_auc_mean": 1.0,
+        "roc_auc_std": 0.0
+      },
+      "holdout_test": {
+        "accuracy": 1.0,
+        "accuracy_pct": 100.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "sensitivity": 1.0,
+        "specificity": 1.0,
+        "f1": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 50,
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        },
+        "roc_curve": {
+          "fpr": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "tpr": [
+            0.0,
+            0.02,
+            0.76,
+            0.8,
+            1.0,
+            1.0
+          ],
+          "thresholds": [
+            null,
+            1.0,
+            0.99748,
+            0.99572,
+            0.57363,
+            0.00023
+          ],
+          "auc": 1.0
+        }
+      }
+    }
+  }
+}
